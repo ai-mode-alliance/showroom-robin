@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Productmarges · Actieplanner · Showroom van Berden</title>
+  <link rel="stylesheet" href="../../../stijl.css">
+  <link rel="stylesheet" href="../gedeeld.css">
+</head>
+<body>
+  <header class="balk">
+    <div class="balk-binnen">
+      <div class="merk">
+        <span class="merk-teken" aria-hidden="true">B</span>
+        <div><div class="merk-naam">Actieplanner</div><div class="merk-sub">ondergoed.nl &middot; e-commerce</div></div>
+      </div>
+      <nav class="menu" aria-label="Hoofdmenu">
+        <a href="../">Dashboard</a>
+        <a class="actief" href="./">Productmarges</a>
+        <a href="../verkoop/">Verkoop per week</a>
+      </nav>
+      <span class="avatar" aria-hidden="true">RB</span>
+    </div>
+  </header>
+
+  <main class="breed">
+    <a class="terug" href="../">&larr; Terug naar het dashboard</a>
+
+    <section class="kop">
+      <h1><span class="groen">Productmarges</span> bij aanbiedingen</h1>
+      <p class="ondertitel">Alle producten met prijs, marge en de marge per stuk bij elke aanbieding. Groen = marge blijft boven &euro; 10, rood = eronder.</p>
+    </section>
+
+    <div class="melding">Voorbeeldgegevens, verzonnen. De inkoopprijzen zijn verzonnen: in Shopware staan ze niet, die komen uit het ERP.</div>
+
+    <section class="kaart">
+      <div class="bediening">
+        <input id="zoek" type="search" placeholder="Zoek op product of artikelnummer">
+        <select id="fCat"><option value="">Alle categorie&euml;n</option></select>
+        <select id="fMerk"><option value="">Alle merken</option></select>
+        <select id="fAanb"><option value="">Alle producten</option></select>
+        <span class="toelichting" id="teller"></span>
+      </div>
+      <div class="legenda">
+        <span><i style="background:#e9f6ee"></i>marge boven &euro; 10</span>
+        <span><i style="background:#fbe9e9"></i>marge &euro; 10 of lager</span>
+        <span>Klik op een kolomkop om te sorteren</span>
+      </div>
+      <div class="scroll"><table class="margetabel" id="tabel"></table></div>
+      <p class="noot">Prijs = verkoopprijs incl. 21% btw (Shopware: <code>price[0].gross</code>). Marge = verkoopprijs zonder btw min inkoopprijs, zonder verzendkosten. Bij bundelacties (2e halve prijs, 3+1, 4+1, 2e product 10%) is de marge het gemiddelde per stuk: 2e halve prijs en 3+1 gratis geven 25% gemiddeld, 4+1 gratis 20%, 2e product met 10% korting 5%.</p>
+    </section>
+  </main>
+
+  <footer class="voet">Voorbeeldgegevens, verzonnen &middot; Showroom van Berden</footer>
+
+<script src="../gedeeld.js"></script>
+<script>
+const { eur } = AP;
+AP.laad("../").then(d => {
+  const P = d.producten;
+  const uniek = a => [...new Set(a)].sort((x, y) => x.localeCompare(y, "nl"));
+  const vul = (id, lijst) => lijst.forEach(v => document.getElementById(id).insertAdjacentHTML("beforeend", `<option>${v}</option>`));
+  vul("fCat", uniek(P.map(p => p.cat)));
+  vul("fMerk", uniek(P.map(p => p.merk)));
+  AP.AANBIEDINGEN.forEach(a => document.getElementById("fAanb").insertAdjacentHTML("beforeend", `<option value="${a.id}">Alleen marge boven € 10 bij ${a.label}</option>`));
+
+  const kol = [
+    { k: "nr", t: "Artikelnr", w: p => p.nr },
+    { k: "naam", t: "Product", w: p => p.naam },
+    { k: "merk", t: "Merk", w: p => p.merk },
+    { k: "cat", t: "Categorie", w: p => p.cat },
+    { k: "bruto", t: "Prijs incl. btw", w: p => p.bruto, num: true },
+    { k: "inkoop", t: "Inkoop excl. btw", w: p => p.inkoop, num: true },
+    { k: "basis", t: "Marge zonder actie", w: p => p.basis, num: true },
+    ...AP.AANBIEDINGEN.map(a => ({ k: a.id, t: a.label, w: p => p.marge[a.id], num: true, aanb: true }))
+  ];
+  let sort = { k: "naam", op: true };
+
+  function teken() {
+    const q = document.getElementById("zoek").value.toLowerCase();
+    const c = document.getElementById("fCat").value, m = document.getElementById("fMerk").value, a = document.getElementById("fAanb").value;
+    let rijen = P.filter(p => (!q || (p.naam + p.nr).toLowerCase().includes(q)) && (!c || p.cat === c) && (!m || p.merk === m) && (!a || p.marge[a] > AP.GRENS));
+    const kolom = kol.find(x => x.k === sort.k);
+    rijen.sort((x, y) => { const A = kolom.w(x), B = kolom.w(y); const r = kolom.num ? A - B : String(A).localeCompare(String(B), "nl"); return sort.op ? r : -r; });
+    document.getElementById("teller").textContent = `${rijen.length} van ${P.length} producten`;
+    document.getElementById("tabel").innerHTML =
+      "<thead><tr>" + kol.map(x => `<th class="sorteer ${x.num ? "m" : ""}" data-k="${x.k}">${x.aanb ? "Marge bij<br>" : ""}${x.t}${sort.k === x.k ? (sort.op ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr></thead><tbody>" +
+      rijen.map(p => "<tr>" +
+        `<td>${p.nr}</td><td><b>${p.naam}</b></td><td>${p.merk}</td><td>${p.cat}</td>` +
+        `<td class="m">${eur(p.bruto)}</td><td class="m">${eur(p.inkoop)}</td><td class="m"><b>${eur(p.basis)}</b></td>` +
+        AP.AANBIEDINGEN.map(a => `<td class="m ${p.marge[a.id] > AP.GRENS ? "ja" : "nee"}">${eur(p.marge[a.id])}</td>`).join("") +
+        "</tr>").join("") + "</tbody>";
+    document.querySelectorAll("#tabel th.sorteer").forEach(th => th.onclick = () => {
+      sort = { k: th.dataset.k, op: sort.k === th.dataset.k ? !sort.op : true }; teken();
+    });
+  }
+  ["zoek", "fCat", "fMerk", "fAanb"].forEach(id => document.getElementById(id).addEventListener("input", teken));
+  teken();
+}).catch(e => { document.getElementById("tabel").innerHTML = "<tr><td>De gegevens konden niet worden geladen.</td></tr>"; console.error(e); });
+</script>
+</body>
+</html>

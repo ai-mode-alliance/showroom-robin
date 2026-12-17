@@ -1,0 +1,126 @@
+{
+  "melding": "Voorbeeldgegevens, verzonnen",
+  "bron": "Zo ziet een inkoopprijslijst uit het ERP eruit (verzonnen). Prijzen excl. btw.",
+  "inkoop": [
+    {
+      "productNumber": "OG-10001",
+      "purchasePrice": 10.4
+    },
+    {
+      "productNumber": "OG-10002",
+      "purchasePrice": 9.7
+    },
+    {
+      "productNumber": "OG-10003",
+      "purchasePrice": 5.19
+    },
+    {
+      "productNumber": "OG-10004",
+      "purchasePrice": 10.4
+    },
+    {
+      "productNumber": "OG-10005",
+      "purchasePrice": 17.83
+    },
+    {
+      "productNumber": "OG-10006",
+      "purchasePrice": 15.85
+    },
+    {
+      "productNumber": "OG-10007",
+      "purchasePrice": 27.75
+    },
+    {
+      "productNumber": "OG-10008",
+      "purchasePrice": 12.8
+    },
+    {
+      "productNumber": "OG-10009",
+      "purchasePrice": 7.75
+    },
+    {
+      "productNumber": "OG-10010",
+      "purchasePrice": 19.4
+    },
+    {
+      "productNumber": "OG-10011",
+      "purchasePrice": 16.35
+    },
+    {
+      "productNumber": "OG-10012",
+      "purchasePrice": 19.98
+    },
+    {
+      "productNumber": "OG-10013",
+      "purchasePrice": 9.07
+    },
+    {
+      "productNumber": "OG-10014",
+      "purchasePrice": 21.8
+    },
+    {
+      "productNumber": "OG-10015",
+      "purchasePrice": 20.64
+    },
+    {
+      "productNumber": "OG-10016",
+      "purchasePrice": 18.57
+    },
+    {
+      "productNumber": "OG-10017",
+      "purchasePrice": 7.42
+    },
+    {
+      "productNumber": "OG-10018",
+      "purchasePrice": 15.19
+    },
+    {
+      "productNumber": "OG-10019",
+      "purchasePrice": 16.33
+    },
+    {
+      "productNumber": "OG-10020",
+      "purchasePrice": 8.25
+    },
+    {
+      "productNumber": "OG-10021",
+      "purchasePrice": 7.59
+    },
+    {
+      "productNumber": "OG-10022",
+      "purchasePrice": 4.28
+    },
+    {
+      "productNumber": "OG-10023",
+      "purchasePrice": 17.75
+    },
+    {
+      "productNumber": "OG-10024",
+      "purchasePrice": 14.2
+    },
+    {
+      "productNumber": "OG-10025",
+      "purchasePrice": 21.3
+    },
+    {
+      "productNumber": "OG-10026",
+      "purchasePrice": 29.73
+    },
+    {
+      "productNumber": "OG-10027",
+      "purchasePrice": 14.86
+    },
+    {
+      "productNumber": "OG-10028",
+      "purchasePrice": 33.45
+    },
+    {
+      "productNumber": "OG-10029",
+      "purchasePrice": 18.58
+    },
+    {
+      "productNumber": "OG-10030",
+      "purchasePrice": 37.17
+    }
+  ]
+}

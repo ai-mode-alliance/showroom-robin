@@ -3,65 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Actieplanning &amp; onderbouwing · Showroom van Berden</title>
+  <title>Dashboard · Actieplanner · Showroom van Berden</title>
   <link rel="stylesheet" href="../../stijl.css">
-  <style>
-    main.breed { max-width: 1280px; }
-    .terug { display:inline-block; margin-bottom:12px; color:var(--grijs); text-decoration:none; font-size:15px; }
-    .terug:hover { color: var(--donker); }
-    .kop-rij { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
-    .chips { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
-    .chip { background:#ece8dc; color:#6c6a5f; font-weight:600; font-size:15px; padding:10px 18px; border-radius:999px; }
-    .chip.groen { background:var(--groen-licht); color:var(--donker); }
-    .melding { background:#fff6d6; border:1px solid #ecd98a; color:#6b5a12; border-radius:14px; padding:10px 16px; font-size:14px; margin-bottom:20px; }
-    .rij3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
-    .rij2 { display:grid; grid-template-columns:2.2fr 1fr; gap:16px; margin-bottom:24px; }
-    .kaart { padding:28px; }
-    .inzicht .bron { display:flex; justify-content:space-between; color:var(--grijs); font-size:14px; }
-    .inzicht h3 { margin:10px 0 8px; font-size:24px; }
-    .inzicht h3 .plus { color:var(--groen); }
-    .inzicht p { margin:0 0 14px; color:#46514b; font-size:15px; }
-    .inzicht .voet-rij { color:var(--grijs); font-size:14px; }
-    table { width:100%; border-collapse:collapse; }
-    th { text-align:left; font-weight:400; color:var(--grijs); font-size:14px; padding:8px 10px; border-bottom:1px solid var(--lijn); }
-    td { padding:12px 10px; border-bottom:1px solid var(--lijn); font-size:15px; vertical-align:middle; }
-    tr:last-child td { border-bottom:0; }
-    .r { text-align:right; }
-    .heat td, .heat th { text-align:center; padding:4px; border:0; }
-    .heat td:first-child, .heat th:first-child { text-align:left; padding-left:0; }
-    .cel { border-radius:8px; padding:9px 0; font-weight:600; color:#14382b; min-width:42px; }
-    .cel.leeg { background:#f1eee5; color:#b0ab9a; font-weight:400; }
-    .sub { color:var(--grijs); font-size:13.5px; font-weight:400; display:block; }
-    .pos { color:#1f8a4c; font-weight:600; }
-    .bar { display:inline-block; vertical-align:middle; width:80px; height:9px; background:#ece8dc; border-radius:9px; overflow:hidden; margin-right:8px; }
-    .bar i { display:block; height:100%; background:var(--donker); }
-    .pil { font-weight:600; font-size:13.5px; padding:5px 12px; border-radius:999px; background:#ece8dc; color:#6c6a5f; white-space:nowrap; }
-    .pil.ok { background:var(--groen-licht); color:var(--donker); }
-    .pil.let { background:#fdebc8; color:#7a5200; }
-    .pil.ing { background:#cfe9d9; color:var(--donker); }
-    .score-rij { margin-bottom:14px; }
-    .score-rij .t { display:flex; justify-content:space-between; font-size:15px; }
-    .score-rij .t b { font-size:22px; }
-    .score-rij .lijn { height:9px; background:#ece8dc; border-radius:9px; margin-top:4px; overflow:hidden; }
-    .score-rij .lijn i { display:block; height:100%; }
-    .noot { color:var(--grijs); font-size:13.5px; margin:12px 0 0; }
-    .scroll { overflow-x:auto; }
-    @media (max-width:900px){ .rij3,.rij2{grid-template-columns:1fr;} }
-  </style>
+  <link rel="stylesheet" href="gedeeld.css">
 </head>
 <body>
-
   <header class="balk">
     <div class="balk-binnen">
       <div class="merk">
         <span class="merk-teken" aria-hidden="true">B</span>
-        <div>
-          <div class="merk-naam">Actieplanner</div>
-          <div class="merk-sub">ondergoed.nl &middot; e-commerce</div>
-        </div>
+        <div><div class="merk-naam">Actieplanner</div><div class="merk-sub">ondergoed.nl &middot; e-commerce</div></div>
       </div>
       <nav class="menu" aria-label="Hoofdmenu">
-        <a class="actief" href="./">Actieplanning &amp; trends</a>
+        <a class="actief" href="./">Dashboard</a>
+        <a href="productmarges/">Productmarges</a>
+        <a href="verkoop/">Verkoop per week</a>
       </nav>
       <span class="avatar" aria-hidden="true">RB</span>
     </div>
@@ -73,128 +29,114 @@
     <section class="kop">
       <div class="kop-rij">
         <div>
-          <h1><span class="groen">Actieplanning</span> &amp; onderbouwing</h1>
-          <p class="ondertitel">Waarom deze acties? Verkoophistorie uit Qlik, trends uit de AI-analyse en haalbare marges uit Shopware.</p>
+          <h1><span class="groen">Marketingplanning</span> &amp; onderbouwing</h1>
+          <p class="ondertitel">Welke actie past volgende week, en waarom zoveel korting? Gebaseerd op wat vorige jaren in deze week verkocht is.</p>
         </div>
         <div class="chips">
-          <span class="chip">Periode: wk 51 &ndash; wk 2</span>
-          <span class="chip groen">Margegrens &euro; 10 per stuk</span>
+          <span class="chip" id="chipPeriode">Periode: &hellip;</span>
+          <span class="chip groen">Marge boven &euro; 10 per stuk (zonder verzendkosten)</span>
         </div>
       </div>
     </section>
 
-    <div class="melding">Voorbeeldgegevens, verzonnen. Dit is een eerste scherm om te bekijken; er is nog niets definitief.</div>
+    <div class="melding">Voorbeeldgegevens, verzonnen (omzet, producten en inkoopprijzen).</div>
 
-    <!-- Drie inzichten -->
-    <section class="rij3">
-      <article class="kaart inzicht">
-        <div class="bron"><span>AI-trend &middot; zoekgedrag</span><span>4 weken</span></div>
-        <h3>Kerstpyjama's <span class="plus">+38%</span></h3>
-        <p>Zoekvolume op pyjama's en huispakken als cadeau ligt ruim boven vorig jaar, vooral bij dames 35&ndash;55.</p>
-        <div class="voet-rij">Gebruikt in: wk 51</div>
-      </article>
-      <article class="kaart inzicht">
-        <div class="bron"><span>Qlik &middot; verkoophistorie</span><span>jan 2026</span></div>
-        <h3>Thermo-ondergoed <span class="plus">+62%</span></h3>
-        <p>In januari verkocht thermo en hemden vorig jaar 62% meer dan in december. Kopers nemen gemiddeld 2,7 stuks.</p>
-        <div class="voet-rij">Gebruikt in: wk 2</div>
-      </article>
-      <article class="kaart inzicht">
-        <div class="bron"><span>Qlik &middot; orderanalyse</span><span>12 maanden</span></div>
-        <h3>Multi-buy boxers <span class="plus">41%</span></h3>
-        <p>41% van de orders met boxers bevat 2 of meer stuks. Bundelacties drukken de marge per stuk, maar delen de verzendkosten.</p>
-        <div class="voet-rij">Gebruikt in: wk 52</div>
-      </article>
-    </section>
-
-    <!-- Heatmap + score -->
-    <section class="rij2">
-      <div class="kaart">
-        <div class="kaart-kop">
-          <h2>Verkoop zelfde periode vorig jaar</h2>
-          <span class="toelichting">index per categorie &middot; 100 = beste week &middot; bron Qlik</span>
-        </div>
-        <div class="scroll"><table class="heat" id="heat"><tr><td>Gegevens laden&hellip;</td></tr></table></div>
-        <p class="noot" id="heatnoot"></p>
-      </div>
-      <div class="kaart">
-        <div class="kaart-kop"><h2>Zo komt de actiescore tot stand</h2></div>
-        <p class="toelichting" style="margin-top:-12px">Voorbeeld: kerstpyjama's &middot; score 92</p>
-        <div class="score-rij"><div class="t"><span>Haalbare marge &middot; 40%</span><b>35</b></div><div class="lijn"><i style="width:88%;background:var(--groen)"></i></div></div>
-        <div class="score-rij"><div class="t"><span>Verkoophistorie periode &middot; 35%</span><b>35</b></div><div class="lijn"><i style="width:100%;background:var(--donker)"></i></div></div>
-        <div class="score-rij"><div class="t"><span>Trend (AI-analyse) &middot; 25%</span><b>22</b></div><div class="lijn"><i style="width:88%;background:#7fb0a4"></i></div></div>
-        <p class="noot" style="border-top:1px solid var(--lijn);padding-top:12px">Score boven 80 = sterk voorstel. Onder de &euro; 10 marge per stuk gaat een actie automatisch op &ldquo;check marge&rdquo;.</p>
-      </div>
-    </section>
-
-    <!-- Planning -->
-    <section class="kaart" style="margin-bottom:24px">
-      <div class="kaart-kop">
-        <h2>Voorgestelde planning</h2>
-        <span class="toelichting">* bij 5 stuks per order: marge van de hele bundel min &euro; 6,50 verzendkosten</span>
-      </div>
-      <div class="scroll">
-      <table id="planning">
-        <thead><tr><th>Week</th><th>Actie &amp; onderbouwing</th><th>Categorie</th><th class="r">Omzet vj</th><th class="r">Trend</th><th class="r">Marge/stuk</th><th class="r">Na verzending</th><th>Score</th><th>Status</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      </div>
-    </section>
+    <div id="inhoud"><p>Gegevens laden&hellip;</p></div>
   </main>
 
   <footer class="voet">Voorbeeldgegevens, verzonnen &middot; Showroom van Berden</footer>
 
+<script src="gedeeld.js"></script>
 <script>
-const eur = n => n == null ? "&ndash;" : "&euro; " + Math.round(n).toLocaleString("nl-NL");
-const KOL = [[2025,51],[2025,52],[2025,53],[2026,1],[2026,2],[2026,3],[2026,4],[2026,5],[2026,6],[2026,7],[2026,8]];
-const CATS = ["Nachtmode","BH's","Herenboxershorts","Dames slips","Herenslips","Pyjama's"];
+const { eur } = AP;
+const dec = (n, d = 1) => n.toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
+const actieNaam = o => o.soort === "procent" ? `${o.label} korting` : o.label;
 
-fetch("gegevens/omzet-per-week.json").then(r => r.json()).then(d => {
-  const regels = d.regels;
-  const omzet = (j, w, cat) => {
-    const x = regels.filter(r => r.Jaar === j && r.Week === w && (!cat || r.Categorie === cat));
-    return x.length ? x.reduce((a, r) => a + r["Omzet incl. btw"], 0) : null;
-  };
+AP.laad("").then(d => {
+  const pl = d.planning(5);
+  const eerste = pl[0], laatste = pl[pl.length - 1];
+  document.getElementById("chipPeriode").textContent = `Periode: wk ${eerste.week} – wk ${laatste.week}`;
+  let h = "";
 
-  // Heatmap
-  let h = "<tr><th></th>" + KOL.map(([j,w]) => `<th>wk ${w}</th>`).join("") + "</tr>";
-  CATS.forEach(c => {
-    const v = KOL.map(([j,w]) => omzet(j,w,c));
-    const max = Math.max(...v.filter(x => x != null));
-    h += `<tr><td>${c}</td>` + v.map(x => {
-      if (x == null) return `<td><div class="cel leeg">&ndash;</div></td>`;
-      const idx = Math.round(x / max * 100);
-      const a = (0.12 + 0.88 * Math.pow(idx / 100, 2)).toFixed(2);
-      return `<td><div class="cel" style="background:rgba(43,165,91,${a});${idx>70?'color:#fff':''}">${idx}</div></td>`;
-    }).join("") + "</tr>";
-  });
-  document.getElementById("heat").innerHTML = h;
-  document.getElementById("heatnoot").textContent = "Week 51 en 52 zijn van 2025, week 1 t/m 8 van 2026. Vorig jaar had geen week 53.";
+  // ---- Komende week, groot ----
+  if (eerste.geen) {
+    h += `<section class="komend"><div><p class="weeklabel">Komende week &middot; wk ${eerste.week}</p><h2>Geen actie haalbaar</h2><p class="datum">${eerste.periode}</p>
+      <p>Bij geen enkele categorie blijft de marge boven &euro; 10 per stuk.</p></div></section>`;
+  } else {
+    const e = eerste, o = e.optie;
+    const jaren = e.vraag.perJaar.map(x => x.jaar).join(" en ");
+    const vj = e.omzetVj;
+    const bullets = [];
+    bullets.push(["Waarom deze categorie",
+      e.vraag.perJaar.length
+        ? `${e.cat} verkocht in week ${e.week} van ${jaren} gemiddeld <b style="display:inline;text-transform:none;font-size:inherit;opacity:1">${dec(e.vraag.index)}&times;</b> zoveel als in een gewone week (vorig jaar ${eur(vj.omzet, 0)} omzet). Het best verkopende merk in die week: ${e.topMerk}. Van alle categorie&euml;n is dit de beste kandidaat die haalbaar blijft op marge.`
+        : `${e.vraag.opmerking}`]);
+    bullets.push([`Waarom ${o.label}`,
+      `${e.trede.tekst} Doel: ongeveer ${e.trede.doel}%.` +
+      (e.teDiep ? ` Dat is hier niet haalbaar: een diepere korting dan ${o.label} brengt de marge bij te veel producten onder &euro; ${AP.GRENS}.` : ` Dat past binnen de marge, dus we kiezen ${o.label}.`) +
+      (e.cat.startsWith("Heren") && o.soort === "bundel" ? " Bij heren wordt vaak meer dan &eacute;&eacute;n stuk gekocht, daarom een bundelactie." : "")]);
+    bullets.push(["Marge-check (zonder verzendkosten)",
+      `Bij ${o.label} blijft de marge bij <b style="display:inline;text-transform:none;font-size:inherit;opacity:1">${e.ok.length} van de ${e.alle.length}</b> producten boven &euro; ${AP.GRENS}. Laagste: ${e.laagste.naam} met ${eur(e.laagste.marge[o.id])} per stuk. De overige producten doen niet mee.`]);
+    h += `<section class="komend">
+      <div>
+        <p class="weeklabel">Komende week &middot; wk ${e.week}</p>
+        <h2><span>${actieNaam(o)}</span><br>op ${e.cat}</h2>
+        <p class="datum">${e.periode} ${e.jaar}</p>
+        <div class="waarom"><h3>Onderbouwing</h3><ul>${bullets.map(b => `<li><b>${b[0]}</b>${b[1]}</li>`).join("")}</ul></div>
+      </div>
+      <div class="cijfers">
+        <div class="vakje"><span class="vakje-label">Aanbieding</span><strong>${o.label}</strong><small>gemiddeld ${o.diepte}% per stuk</small></div>
+        <div class="vakje"><span class="vakje-label">Vraag vorig jaar</span><strong>${dec(e.vraag.index)}&times;</strong><small>t.o.v. een gewone week</small></div>
+        <div class="vakje"><span class="vakje-label">Producten in de actie</span><strong>${e.ok.length} van ${e.alle.length}</strong><small>marge boven &euro; ${AP.GRENS}</small></div>
+        <div class="vakje"><span class="vakje-label">Laagste marge per stuk</span><strong>${eur(e.laagste.marge[o.id])}</strong><small>${e.laagste.naam}</small></div>
+      </div>
+    </section>`;
 
-  // Planning (tekst, trend, marge en score komen uit de briefing; omzet vj uit Qlik)
-  const plan = [
-    ["wk 51","Kerstpyjama's 20% korting","Sterkste nachtmodeweek van het jaar; zoekvolume kerstpyjama stijgt hard","Pyjama's",omzet(2025,51,"Pyjama's"),"+38%",13.01,6.51,92,"ingepland","ing"],
-    ["wk 52","Boxers 2e halve prijs","Cadeauweek heren; bij 2 stuks per order blijft € 11,10 over na verzending","Herenboxershorts",omzet(2025,52,"Herenboxershorts"),"+9%",8.80,2.30,61,"check marge","let"],
-    ["wk 53","Wintersale 30% (≥ € 60)","Sale-week vorig jaar +46%; beperken tot duurdere items houdt marge boven € 10","Alle",null,"+4%",10.10,3.60,74,"haalbaar","ok"],
-    ["wk 1","Bh-fitweek 15% korting","Goede voornemens: bh-zoekopdrachten +21%; hoge prijs geeft ruimte","BH's",omzet(2026,1,"BH's"),"+21%",17.50,11.00,88,"haalbaar","ok"],
-    ["wk 2","Thermo & hemden 4+1 gratis","Thermo piekt in januari; bundel van 5 dekt verzendkosten ruim","Hemden",null,"+62%",6.99,28.45,70,"concept",""]
-  ];
-  const e2 = n => "€ " + n.toFixed(2).replace(".", ",");
-  document.querySelector("#planning tbody").innerHTML = plan.map(p => `
-    <tr>
-      <td><b>${p[0]}</b></td>
-      <td><b>${p[1]}</b><span class="sub">${p[2]}</span></td>
-      <td>${p[3]}</td>
-      <td class="r">${eur(p[4])}</td>
-      <td class="r pos">${p[5]}</td>
-      <td class="r"><b>${e2(p[6])}</b></td>
-      <td class="r">${e2(p[7])}${p[0]==="wk 2"?"*":""}</td>
-      <td><span class="bar"><i style="width:${p[8]}%"></i></span><b>${p[8]}</b></td>
-      <td><span class="pil ${p[10]}">${p[9]}</span></td>
-    </tr>`).join("");
-}).catch(() => {
-  document.getElementById("heat").innerHTML = "<tr><td>De omzetgegevens konden niet worden geladen.</td></tr>";
-});
+    // ---- Producten in deze actie ----
+    h += `<section class="kaart prodtabel"><div class="kaart-kop"><h2>Producten in deze actie</h2><span class="toelichting">${e.cat} &middot; ${actieNaam(o)}</span></div>
+      <div class="scroll"><table><thead><tr><th>Product</th><th>Merk</th><th class="r">Prijs normaal</th><th class="r">Per stuk in actie*</th><th class="r">Marge normaal</th><th class="r">Marge in actie</th><th>Doet mee?</th></tr></thead><tbody>` +
+      e.alle.slice().sort((a, b) => b.marge[o.id] - a.marge[o.id]).map(p => {
+        const mee = p.marge[o.id] > AP.GRENS;
+        return `<tr><td><b>${p.naam}</b><span class="sub">${p.nr}</span></td><td>${p.merk}</td><td class="r">${eur(p.bruto)}</td><td class="r">${eur(p.bruto * o.factor)}</td>
+          <td class="r">${eur(p.basis)}</td><td class="r ${mee ? "goed" : "slecht"}">${eur(p.marge[o.id])}</td>
+          <td>${mee ? '<span class="pil ok">ja</span>' : '<span class="pil let">nee, marge te laag</span>'}</td></tr>`;
+      }).join("") + `</tbody></table></div>
+      <p class="noot">* Bij een bundelactie is dit het gemiddelde per stuk. Marge = verkoopprijs zonder btw min inkoopprijs, zonder verzendkosten.</p></section>`;
+  }
+
+  // ---- Planning komende weken ----
+  h += `<section class="kaart"><div class="kaart-kop"><h2>Planning komende weken</h2><span class="toelichting">Per week de actie met de beste onderbouwing en een marge boven &euro; ${AP.GRENS}</span></div>
+    <div class="scroll"><table><thead><tr><th>Week</th><th>Actie</th><th>Categorie</th><th class="r">Vraag vorig jaar</th><th class="r">Producten mee</th><th class="r">Laagste marge</th><th>Waarom zoveel?</th><th>Status</th></tr></thead><tbody>` +
+    pl.map((p, i) => {
+      if (p.geen) return `<tr><td><b>wk ${p.week}</b><span class="sub">${p.periode}</span></td><td colspan="6">Geen actie haalbaar met marge boven &euro; ${AP.GRENS}.</td><td></td></tr>`;
+      const why = `Vraag ${dec(p.vraag.index)}&times; &rarr; doel ${p.trede.doel}%` + (p.teDiep ? `, marge beperkt het tot ${p.optie.label}` : "");
+      return `<tr><td><b>wk ${p.week}</b><span class="sub">${p.periode}</span></td><td><b>${actieNaam(p.optie)}</b></td><td>${p.cat}<span class="sub">top: ${p.topMerk}</span></td>
+        <td class="r">${dec(p.vraag.index)}&times;</td><td class="r">${p.ok.length} van ${p.alle.length}</td><td class="r">${eur(p.laagste.marge[p.optie.id])}</td><td>${why}</td>
+        <td><span class="pil ${i === 0 ? "ing" : ""}">${i === 0 ? "volgende week" : "voorstel"}</span></td></tr>`;
+    }).join("") + `</tbody></table></div>
+    <p class="noot">Week 53 komt in de omzetgegevens niet voor; daar is het gemiddelde van week 52 en week 1 gebruikt.</p></section>`;
+
+  // ---- Zo kiest de tool ----
+  h += `<section class="kaart"><div class="kaart-kop"><h2>Zo kiest de tool</h2><span class="toelichting">In gewone taal</span></div>
+    <div class="rij2" style="grid-template-columns:1fr 1fr">
+      <div><p style="margin-top:0"><b>1. Welke categorie?</b> De tool kijkt per week naar de omzet van vorige jaren en vergelijkt die met een gewone week. Een vraagindex van 2,0&times; betekent: twee keer zo veel omzet als normaal. De sterkste categorie komt het eerst aan de beurt.</p>
+      <p><b>2. Hoeveel korting?</b> Hoe sterker de vraag, hoe lichter de korting. Is de vraag al hoog, dan hoef je weinig weg te geven.</p>
+      <p><b>3. Blijft de marge boven &euro; ${AP.GRENS}?</b> Per product rekent de tool de marge na korting uit (zonder verzendkosten). Houden te weinig producten dat vol, dan kiest hij een lichtere aanbieding, of een andere categorie.</p></div>
+      <div><table><thead><tr><th>Vraagindex</th><th class="r">Doelkorting</th></tr></thead><tbody>` +
+      AP.TREDEN.map(t => `<tr><td>vanaf ${dec(t.min)}&times;</td><td class="r"><b>${t.doel}%</b></td></tr>`).join("") +
+      `</tbody></table><p class="noot">Aanbiedingen die meetellen: 5, 10, 15, 20, 25 en 30%, 2e halve prijs, 3+1 gratis, 4+1 gratis en 2e product met 10% korting. Bij heren (boxers, slips) gaat een bundelactie voor bij gelijke korting.</p></div>
+    </div></section>`;
+
+  // ---- Extra signalen uit de briefing ----
+  h += `<section class="kaart"><div class="kaart-kop"><h2>Extra signalen</h2><span class="toelichting">Uit de briefing, verzonnen &middot; nog niet gekoppeld aan de gegevens</span></div>
+    <div class="rij3">
+      <div><p class="sub">AI-trend &middot; zoekgedrag &middot; 4 weken</p><h3 style="margin:6px 0">Kerstpyjama's <span class="pos">+38%</span></h3><p class="noot" style="margin:0">Zoekvolume op pyjama's en huispakken als cadeau ligt ruim boven vorig jaar, vooral bij dames 35&ndash;55.</p></div>
+      <div><p class="sub">Qlik &middot; verkoophistorie &middot; jan 2026</p><h3 style="margin:6px 0">Thermo-ondergoed <span class="pos">+62%</span></h3><p class="noot" style="margin:0">In januari verkocht thermo en hemden vorig jaar 62% meer dan in december. Kopers nemen gemiddeld 2,7 stuks.</p></div>
+      <div><p class="sub">Qlik &middot; orderanalyse &middot; 12 maanden</p><h3 style="margin:6px 0">Multi-buy boxers <span class="pos">41%</span></h3><p class="noot" style="margin:0">41% van de orders met boxers bevat 2 of meer stuks. Bundelacties drukken de marge per stuk, maar delen de verzendkosten.</p></div>
+    </div></section>`;
+
+  document.getElementById("inhoud").innerHTML = h;
+}).catch(err => { document.getElementById("inhoud").innerHTML = "<p>De gegevens konden niet worden geladen.</p>"; console.error(err); });
 </script>
 </body>
 </html>

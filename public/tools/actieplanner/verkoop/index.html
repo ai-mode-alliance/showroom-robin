@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Verkoop per week · Actieplanner · Showroom van Berden</title>
+  <link rel="stylesheet" href="../../../stijl.css">
+  <link rel="stylesheet" href="../gedeeld.css">
+</head>
+<body>
+  <header class="balk">
+    <div class="balk-binnen">
+      <div class="merk">
+        <span class="merk-teken" aria-hidden="true">B</span>
+        <div><div class="merk-naam">Actieplanner</div><div class="merk-sub">ondergoed.nl &middot; e-commerce</div></div>
+      </div>
+      <nav class="menu" aria-label="Hoofdmenu">
+        <a href="../">Dashboard</a>
+        <a href="../productmarges/">Productmarges</a>
+        <a class="actief" href="./">Verkoop per week</a>
+      </nav>
+      <span class="avatar" aria-hidden="true">RB</span>
+    </div>
+  </header>
+
+  <main class="breed">
+    <a class="terug" href="../">&larr; Terug naar het dashboard</a>
+
+    <section class="kop">
+      <h1><span class="groen">Verkoop</span> per week</h1>
+      <p class="ondertitel">Welke merken en categorie&euml;n verkochten in voorgaande jaren per week goed? Hierop is de marketingplanning op het dashboard gebaseerd.</p>
+    </section>
+
+    <div class="melding">Voorbeeldgegevens, verzonnen (omzet zoals een Qlik-tabel).</div>
+
+    <section class="kaart">
+      <div class="kaart-kop"><h2>Beste verkoopweken</h2><span class="toelichting">index per rij &middot; 100 = beste week &middot; bron Qlik</span></div>
+      <div class="bediening">
+        <div class="knoppen" id="soort"><button data-v="cat" class="aan">Categorie&euml;n</button><button data-v="merk">Merken</button></div>
+        <select id="jaar"></select>
+      </div>
+      <div class="scroll"><table class="heat" id="heat"></table></div>
+      <p class="noot">De omlijnde weken zijn de weken in de planning op het dashboard. Een grijs vak betekent dat die week in de gegevens niet voorkomt (jaar nog bezig, of geen week 53). Bij &ldquo;Beide jaren&rdquo; is het gemiddelde van de jaren genomen.</p>
+    </section>
+
+    <section class="kaart">
+      <div class="kaart-kop"><h2>Wat vorige jaren goed verkocht in de komende weken</h2><span class="toelichting">Vraagindex: 2,0&times; = twee keer de omzet van een gewone week</span></div>
+      <div class="scroll"><table id="top"></table></div>
+    </section>
+  </main>
+
+  <footer class="voet">Voorbeeldgegevens, verzonnen &middot; Showroom van Berden</footer>
+
+<script src="../gedeeld.js"></script>
+<script>
+const dec = (n, d = 1) => n.toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
+AP.laad("../").then(d => {
+  const planning = d.planning(5);
+  const planWeken = new Set(planning.map(p => p.week));
+  let veld = "cat", jaar = "";
+  const sel = document.getElementById("jaar");
+  sel.innerHTML = `<option value="">Beide jaren (gemiddeld)</option>` + d.jaren.map(j => `<option>${j}</option>`).join("");
+
+  function heat() {
+    const namen = d.namen(veld).sort((a, b) => a.localeCompare(b, "nl"));
+    const weken = Array.from({ length: 53 }, (_, i) => i + 1);
+    let h = `<thead><tr><th>${veld === "cat" ? "Categorie" : "Merk"}</th>` + weken.map(w => `<th class="${planWeken.has(w) ? "nu" : ""}">${w}</th>`).join("") + `<th style="text-align:left;padding-left:12px;white-space:nowrap">Beste weken</th></tr></thead><tbody>`;
+    namen.forEach(n => {
+      const v = weken.map(w => d.vraag(veld, n, w, jaar ? +jaar : undefined));
+      const max = Math.max(...v.filter(Boolean).map(x => x.index));
+      h += `<tr><td>${n}</td>` + v.map((x, i) => {
+        const nu = planWeken.has(weken[i]) ? "nu" : "";
+        if (!x) return `<td class="${nu}"><div class="cel leeg">&ndash;</div></td>`;
+        const idx = Math.round(x.index / max * 100);
+        const a = (0.1 + 0.9 * Math.pow(idx / 100, 2.2)).toFixed(2);
+        return `<td class="${nu}" title="${n}, week ${weken[i]}: ${dec(x.index)}× een gewone week"><div class="cel" style="background:rgba(43,165,91,${a});${idx > 70 ? "color:#fff" : ""}">${idx}</div></td>`;
+      }).join("") + `<td style="text-align:left;padding-left:12px;white-space:nowrap">${d.beste(veld, n).map(w => "wk " + w).join(", ")}</td></tr>`;
+    });
+    document.getElementById("heat").innerHTML = h + "</tbody>";
+  }
+  document.querySelectorAll("#soort button").forEach(b => b.onclick = () => {
+    veld = b.dataset.v; document.querySelectorAll("#soort button").forEach(x => x.classList.toggle("aan", x === b)); heat();
+  });
+  sel.onchange = () => { jaar = sel.value; heat(); };
+  heat();
+
+  // Top 3 per komende week
+  const top3 = (v, w) => d.namen(v).map(n => ({ n, x: d.vraagOfBuur(v, n, w) })).filter(o => o.x).sort((a, b) => b.x.index - a.x.index).slice(0, 3)
+    .map(o => `${o.n} <span class="sub" style="display:inline">${dec(o.x.index)}&times;</span>`).join("<br>");
+  document.getElementById("top").innerHTML = `<thead><tr><th>Week</th><th>Beste categorie&euml;n</th><th>Beste merken</th><th>Gekozen voor de planning</th></tr></thead><tbody>` +
+    planning.map(p => `<tr><td><b>wk ${p.week}</b><span class="sub">${p.periode}</span></td><td>${top3("cat", p.week)}</td><td>${top3("merk", p.week)}</td>
+      <td>${p.geen ? "Geen actie haalbaar" : `<b>${p.optie.soort === "procent" ? p.optie.label + " korting" : p.optie.label}</b> op ${p.cat}`}</td></tr>`).join("") + "</tbody>";
+}).catch(e => { document.getElementById("heat").innerHTML = "<tr><td>De gegevens konden niet worden geladen.</td></tr>"; console.error(e); });
+</script>
+</body>
+</html>

@@ -45,11 +45,6 @@
     .score-rij .lijn { height:9px; background:#ece8dc; border-radius:9px; margin-top:4px; overflow:hidden; }
     .score-rij .lijn i { display:block; height:100%; }
     .noot { color:var(--grijs); font-size:13.5px; margin:12px 0 0; }
-    .legenda td:nth-child(1) { font-weight:600; }
-    .st { font-weight:600; font-size:13.5px; padding:4px 10px; border-radius:999px; white-space:nowrap; }
-    .st.heb { background:var(--groen-licht); color:var(--donker); }
-    .st.mis { background:#fbdcdc; color:#8a2020; }
-    .st.verz { background:#fdebc8; color:#7a5200; }
     .scroll { overflow-x:auto; }
     @media (max-width:900px){ .rij3,.rij2{grid-template-columns:1fr;} }
   </style>
@@ -142,35 +137,6 @@
       <table id="planning">
         <thead><tr><th>Week</th><th>Actie &amp; onderbouwing</th><th>Categorie</th><th class="r">Omzet vj</th><th class="r">Trend</th><th class="r">Marge/stuk</th><th class="r">Na verzending</th><th>Score</th><th>Status</th></tr></thead>
         <tbody></tbody>
-      </table>
-      </div>
-    </section>
-
-    <!-- Welke gegevens -->
-    <section class="kaart">
-      <div class="kaart-kop">
-        <h2>Welke gegevens gebruikt dit scherm?</h2>
-        <span class="toelichting">Zeg welke namen bij ons anders heten en wat er ontbreekt</span>
-      </div>
-      <div class="scroll">
-      <table class="legenda">
-        <thead><tr><th>Op het scherm</th><th>Zo heet het in het systeem</th><th>Systeem</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr><td>Week en jaar</td><td><code>Week</code>, <code>Jaar</code></td><td>Qlik (omzettabel)</td><td><span class="st heb">Hebben we</span></td></tr>
-          <tr><td>Categorie</td><td><code>Categorie</code> in Qlik, <code>category</code> in Shopware</td><td>Qlik en Shopware</td><td><span class="st heb">Hebben we</span> &middot; 6 categorie&euml;n</td></tr>
-          <tr><td>Merk</td><td><code>Merk</code> in Qlik, <code>manufacturer.name</code> in Shopware</td><td>Qlik en Shopware</td><td><span class="st heb">Hebben we</span> (nog niet op het scherm)</td></tr>
-          <tr><td>Verkochte aantallen</td><td><code>Aantal</code></td><td>Qlik</td><td><span class="st heb">Hebben we</span> (nog niet op het scherm)</td></tr>
-          <tr><td>Omzet (heatmap en &ldquo;Omzet vj&rdquo;)</td><td><code>Omzet incl. btw</code></td><td>Qlik</td><td><span class="st heb">Hebben we</span></td></tr>
-          <tr><td>Verkoopindex (100 = beste week)</td><td>niet in de bron: <b>ik reken het uit</b> uit de omzet per week</td><td>Berekend</td><td><span class="st heb">Berekend</span></td></tr>
-          <tr><td>Verkoopprijs</td><td><code>price[0].gross</code></td><td>Shopware</td><td><span class="st heb">Hebben we</span> (nog niet op het scherm)</td></tr>
-          <tr><td>Marge per stuk</td><td>inkoopprijs ontbreekt in de Shopware-export (prijzen komen uit het ERP)</td><td>Shopware / ERP</td><td><span class="st verz">Verzonnen</span> uit de briefing</td></tr>
-          <tr><td>Verzendkosten (&euro; 6,50) &rarr; &ldquo;Na verzending&rdquo;</td><td>vast bedrag uit de briefing</td><td>Eigen instelling</td><td><span class="st verz">Verzonnen</span> uit de briefing</td></tr>
-          <tr><td>Trend % per actie</td><td>zoektrends uit de AI-analyse</td><td>AI-trends</td><td><span class="st mis">Ontbreekt</span> &middot; cijfers uit de briefing</td></tr>
-          <tr><td>Multi-buy 41%, 2,7 stuks per order</td><td>orderanalyse</td><td>Qlik</td><td><span class="st mis">Ontbreekt</span> &middot; cijfers uit de briefing</td></tr>
-          <tr><td>Categorie&euml;n Hemden &amp; shirts, Sokken &amp; thermo</td><td>zitten niet in onze 6 categorie&euml;n</td><td>Qlik</td><td><span class="st mis">Ontbreekt</span> &middot; daarom geen cijfers bij &ldquo;Thermo &amp; hemden&rdquo;</td></tr>
-          <tr><td>Week 53 vorig jaar</td><td>2025 had geen week 53</td><td>Qlik</td><td><span class="st mis">Ontbreekt</span> &middot; kolom blijft leeg</td></tr>
-          <tr><td>Status (ingepland, check marge&hellip;)</td><td>eigen keuze in de tool</td><td>Eigen invoer</td><td><span class="st verz">Verzonnen</span> uit de briefing</td></tr>
-        </tbody>
       </table>
       </div>
     </section>

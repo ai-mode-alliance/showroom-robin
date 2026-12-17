@@ -119,3 +119,5 @@ Liever niet verhuizen maar een kopie? Een fork houdt de geschiedenis, maar blijf
 ## Waar we gebleven zijn
 
 (Hier schrijft Claude aan het eind van elke sessie op wat er gebouwd is, waar de deelnemer gebleven is en wat de volgende stap is.)
+
+**17 december 2026:** Showroom aangemaakt (`ai-mode-alliance/showroom-robin`, openbaar) en online gezet op https://showroom-robin.ai-mode-alliance.workers.dev. De voorpagina (`public/index.html` en `public/stijl.css`) heeft de stijl van de Margeplanner: crème achtergrond, donkergroen en groen, witte kaarten. Erop staan Robin, zijn rol en bedrijf, en drie lege plekken voor tools met "Volgt". Volgende stap: de eerste tool kiezen en eerst een plan schrijven. De tools komen onder `public/tools/<naam>/`.

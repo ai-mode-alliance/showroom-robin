@@ -31,7 +31,7 @@
       <p class="ondertitel">Alle producten met prijs, marge en de marge per stuk bij elke aanbieding. Groen = marge blijft boven &euro; 10, rood = eronder.</p>
     </section>
 
-    <div class="melding">Voorbeeldgegevens, verzonnen. De inkoopprijzen zijn verzonnen: in Shopware staan ze niet, die komen uit het ERP.</div>
+    <div class="melding">Voorbeeldgegevens, verzonnen. Marge zonder actie = prijs / 1,21 &times; 0,5; bij een actie wordt de prijs lager, de inkoop blijft gelijk.</div>
 
     <section class="kaart">
       <div class="bediening">
@@ -47,7 +47,7 @@
         <span>Klik op een kolomkop om te sorteren</span>
       </div>
       <div class="scroll"><table class="margetabel" id="tabel"></table></div>
-      <p class="noot">Prijs = verkoopprijs incl. 21% btw (Shopware: <code>price[0].gross</code>). Marge = verkoopprijs zonder btw min inkoopprijs, zonder verzendkosten. Bij bundelacties (2e halve prijs, 3+1, 4+1, 2e product 10%) is de marge het gemiddelde per stuk: 2e halve prijs en 3+1 gratis geven 25% gemiddeld, 4+1 gratis 20%, 2e product met 10% korting 5%.</p>
+      <p class="noot">Prijs = verkoopprijs incl. 21% btw (Shopware: <code>price[0].gross</code>). Marge zonder actie = prijs / 1,21 &times; 0,5, zonder verzendkosten (de inkoop is dus de helft van de prijs zonder btw). Bij bundelacties (2e halve prijs, 3+1, 4+1, 2e product 10%) is de marge het gemiddelde per stuk: 2e halve prijs en 3+1 gratis geven 25% gemiddeld, 4+1 gratis 20%, 2e product met 10% korting 5%.</p>
     </section>
   </main>
 

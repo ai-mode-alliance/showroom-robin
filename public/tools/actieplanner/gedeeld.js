@@ -1,7 +1,8 @@
 /* Rekenlaag van de Actieplanner. Alle drie de pagina's gebruiken dit bestand.
-   Gegevens: omzet per week (Qlik), producten (Shopware), inkoopprijzen (ERP). Alles verzonnen. */
+   Gegevens: omzet per week (Qlik) en producten (Shopware). Alles verzonnen. Marge: prijs / 1,21 * 0,5. */
 const AP = (() => {
   const BTW = 1.21;     // prijzen in Shopware zijn incl. 21% btw
+  const INKOOP = 0.5;   // inkoop = 50% van de prijs zonder btw
   const GRENS = 10;     // marge per stuk moet boven dit bedrag blijven (zonder verzendkosten)
 
   // Alle aanbiedingen. "diepte" = hoeveel procent korting het gemiddeld per stuk is.
@@ -49,14 +50,13 @@ const AP = (() => {
 
   async function laad(basis = "") {
     const g = basis + "gegevens/";
-    const [omzetJ, prodJ, inkJ] = await Promise.all(
-      ["omzet-per-week.json", "producten.json", "inkoopprijzen.json"].map(f => fetch(g + f).then(r => r.json()))
+    const [omzetJ, prodJ] = await Promise.all(
+      ["omzet-per-week.json", "producten.json"].map(f => fetch(g + f).then(r => r.json()))
     );
     const regels = omzetJ.regels.map(r => ({ jaar: r.Jaar, week: r.Week, merk: r.Merk, cat: r.Categorie, aantal: r.Aantal, omzet: r["Omzet incl. btw"] }));
-    const inkoop = Object.fromEntries(inkJ.inkoop.map(i => [i.productNumber, i.purchasePrice]));
 
     const producten = prodJ.producten.map(p => {
-      const bruto = p.price[0].gross, netto = gerond(bruto / BTW), ink = inkoop[p.productNumber];
+      const bruto = p.price[0].gross, netto = gerond(bruto / BTW), ink = gerond(netto * INKOOP);   // afgesproken formule: marge = prijs / 1,21 * 0,5
       const marge = {};
       AANBIEDINGEN.forEach(a => marge[a.id] = gerond(netto * a.factor - ink));
       return { nr: p.productNumber, naam: p.name, merk: p.manufacturer.name, cat: p.category, bruto, netto, inkoop: ink, basis: gerond(netto - ink), marge, actief: p.active, voorraad: p.stock };
@@ -157,5 +157,5 @@ const AP = (() => {
     return { producten, regels, jaren, vraag, vraagOfBuur, namen, beste, kiesActie, planning, melding: omzetJ.melding };
   }
 
-  return { laad, AANBIEDINGEN, TREDEN, GRENS, BTW, eur, isoWeek, maandagVan, periode };
+  return { laad, INKOOP, AANBIEDINGEN, TREDEN, GRENS, BTW, eur, isoWeek, maandagVan, periode };
 })();

@@ -39,7 +39,7 @@
       </div>
     </section>
 
-    <div class="melding">Voorbeeldgegevens, verzonnen (omzet, producten en inkoopprijzen).</div>
+    <div class="melding">Voorbeeldgegevens, verzonnen (omzet en producten). Marge per stuk = prijs / 1,21 &times; 0,5.</div>
 
     <div id="inhoud"><p>Gegevens laden&hellip;</p></div>
   </main>
@@ -101,7 +101,7 @@ AP.laad("").then(d => {
           <td class="r">${eur(p.basis)}</td><td class="r ${mee ? "goed" : "slecht"}">${eur(p.marge[o.id])}</td>
           <td>${mee ? '<span class="pil ok">ja</span>' : '<span class="pil let">nee, marge te laag</span>'}</td></tr>`;
       }).join("") + `</tbody></table></div>
-      <p class="noot">* Bij een bundelactie is dit het gemiddelde per stuk. Marge = verkoopprijs zonder btw min inkoopprijs, zonder verzendkosten.</p></section>`;
+      <p class="noot">* Bij een bundelactie is dit het gemiddelde per stuk. Marge = prijs / 1,21 &times; 0,5 (zonder verzendkosten); bij een actie wordt de prijs aangepast.</p></section>`;
   }
 
   // ---- Planning komende weken ----

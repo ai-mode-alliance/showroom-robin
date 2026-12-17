@@ -1,0 +1,40 @@
+{
+  "melding": "Voorbeeldgegevens, verzonnen",
+  "bron": "Signalen uit de briefing (verzonnen). Zo kan een AI-trendtool en een Qlik-analyse eruitzien.",
+  "gewicht": 1,
+  "trends": [
+    {
+      "id": "kerstpyjama",
+      "titel": "Kerstpyjama's",
+      "pct": 38,
+      "soort": "vraag",
+      "bron": "AI-trend · zoekgedrag · 4 weken",
+      "tekst": "Zoekvolume op pyjama's en huispakken als cadeau ligt ruim boven vorig jaar, vooral bij dames 35–55.",
+      "categorieen": ["Pyjama's"],
+      "weken": [52],
+      "toelichting": "Telt mee voor Pyjama's in week 52 (de week van Kerstmis)."
+    },
+    {
+      "id": "thermo",
+      "titel": "Thermo-ondergoed",
+      "pct": 62,
+      "soort": "vraag",
+      "bron": "Qlik · verkoophistorie · jan 2026",
+      "tekst": "In januari verkocht thermo en hemden vorig jaar 62% meer dan in december. Kopers nemen gemiddeld 2,7 stuks.",
+      "categorieen": [],
+      "weken": [1, 2, 3, 4],
+      "toelichting": "Telt nog niet mee: in de productgegevens staat geen categorie thermo-ondergoed, dus er is geen product om een actie op te plannen."
+    },
+    {
+      "id": "multibuy",
+      "titel": "Multi-buy boxers",
+      "pct": 41,
+      "soort": "bundel",
+      "bron": "Qlik · orderanalyse · 12 maanden",
+      "tekst": "41% van de orders met boxers bevat 2 of meer stuks. Bundelacties drukken de marge per stuk, maar delen de verzendkosten.",
+      "categorieen": ["Herenboxershorts"],
+      "weken": [],
+      "toelichting": "Verandert de keuze niet: bij heren gaat een bundelactie al voor bij gelijke korting. Dit signaal onderbouwt die regel."
+    }
+  ]
+}

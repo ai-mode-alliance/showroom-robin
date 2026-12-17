@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trends · Actieplanner · Showroom van Berden</title>
+  <link rel="stylesheet" href="../../../stijl.css">
+  <link rel="stylesheet" href="../gedeeld.css">
+</head>
+<body>
+  <header class="balk">
+    <div class="balk-binnen">
+      <div class="merk">
+        <span class="merk-teken" aria-hidden="true">B</span>
+        <div><div class="merk-naam">Actieplanner</div><div class="merk-sub">ondergoed.nl &middot; e-commerce</div></div>
+      </div>
+      <nav class="menu" aria-label="Hoofdmenu">
+        <a href="../">Dashboard</a>
+        <a href="../productmarges/">Productmarges</a>
+        <a href="../verkoop/">Verkoop per week</a>
+        <a class="actief" href="./">Trends</a>
+      </nav>
+      <span class="avatar" aria-hidden="true">RB</span>
+    </div>
+  </header>
+
+  <main class="breed">
+    <a class="terug" href="../">&larr; Terug naar het dashboard</a>
+
+    <section class="kop">
+      <h1><span class="groen">Trends</span> die meetellen</h1>
+      <p class="ondertitel">Wat gebeurt er nu op de markt en in de webshop, los van wat vorige jaren verkocht is? Een trend telt zwaar mee in welke actie de tool kiest.</p>
+    </section>
+
+    <div class="melding">Voorbeeldgegevens, verzonnen (uit de briefing: zoekgedrag, Qlik-verkoophistorie en orderanalyse).</div>
+
+    <div id="inhoud"><p>Gegevens laden&hellip;</p></div>
+  </main>
+
+  <footer class="voet">Voorbeeldgegevens, verzonnen &middot; Showroom van Berden</footer>
+
+<script src="../gedeeld.js"></script>
+<script>
+const dec = (n, d = 1) => n.toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
+const actieNaam = o => o.soort === "procent" ? `${o.label} korting` : o.label;
+
+AP.laad("../").then(d => {
+  const pl = d.planning(5);
+  const auto = d.autoPlan(pl.map(p => p.week), true);
+  const zonder = d.autoPlan(pl.map(p => p.week), false);
+  const voorbeeld = d.score("Pyjama's", 52);
+  const weekLijst = w =>w.length ? "week " + w.join(", ") : "alle weken";
+  let h = "";
+
+  // ---- De trends zelf ----
+  h += `<div class="rij3">` + d.trends.map(t => {
+    const telt = t.soort === "vraag" && t.categorieen.length > 0;
+    const pil = telt ? `<span class="pil ok">telt mee</span>` : t.soort === "bundel" ? `<span class="pil">onderbouwt een regel</span>` : `<span class="pil let">telt nog niet mee</span>`;
+    return `<section class="kaart trendkaart" style="margin-bottom:0"><p class="sub">${t.bron}</p><h3>${t.titel} <span class="pos">+${t.pct}%</span></h3>
+      <p class="noot" style="margin:0">${t.tekst}</p>
+      <p class="noot"><b>Geldt voor:</b> ${t.categorieen.length ? t.categorieen.join(", ") : "geen categorie in de productgegevens"} &middot; ${weekLijst(t.weken)}.</p>
+      <p class="noot" style="margin-top:6px">${t.toelichting}</p>${pil}</section>`;
+  }).join("") + `</div>`;
+
+  // ---- Zo tellen trends mee ----
+  h += `<section class="kaart" style="margin-top:24px"><div class="kaart-kop"><h2>Zo tellen trends mee</h2><span class="toelichting">In gewone taal</span></div>
+    <p style="margin-top:0">De tool kijkt eerst naar de <b>vraagindex</b>: hoeveel meer of minder er vorig jaar in die week verkocht is dan in een gewone week. Een trend telt daar zwaar bij mee:</p>
+    <p style="font-size:20px;margin:14px 0"><b>score = vraag vorig jaar &times; (1 + trend%)</b></p>
+    <p>Voorbeeld: Pyjama's verkochten in week 52 vorig jaar ${dec(voorbeeld.v.index)}&times; een gewone week. De trend Kerstpyjama's is +${voorbeeld.pct}%. De score is dan ${dec(voorbeeld.v.index)} &times; ${dec(voorbeeld.factor, 2)} = <b>${dec(voorbeeld.score)}&times;</b>. Die score bepaalt twee dingen: welke categorie als eerste aan de beurt komt, en hoe diep de korting mag zijn (hoe hoger de score, hoe lichter de korting).</p>
+    <p class="noot">De trendkracht staat nu op ${dec(d.gewicht, 1)} (1,0 = het trendpercentage telt voor 100% mee). Een trend telt alleen mee voor de categorie&euml;n en weken waarvoor hij geldt, en alleen als er in de productgegevens producten van die categorie zijn.</p></section>`;
+
+  // ---- Invloed op de planning ----
+  h += `<section class="kaart"><div class="kaart-kop"><h2>Invloed op de planning</h2><span class="toelichting">Voorstel van de tool, met en zonder trends</span></div>
+    <div class="scroll"><table><thead><tr><th>Week</th><th>Met trends (voorstel van de tool)</th><th class="r">Vraag vorig jaar</th><th>Trend</th><th class="r">Score</th><th>Zonder trends zou het zijn</th></tr></thead><tbody>` +
+    auto.map((a, i) => {
+      const z = zonder[i];
+      const zTekst = z.geen ? "geen actie haalbaar" : `${actieNaam(z.optie)} op ${z.cat}`;
+      const verschil = !a.geen && !z.geen && (a.cat !== z.cat);
+      if (a.geen) return `<tr><td><b>wk ${a.week}</b><span class="sub">${pl[i].periode}</span></td><td colspan="4">Geen actie haalbaar</td><td>${zTekst}</td></tr>`;
+      return `<tr><td><b>wk ${a.week}</b><span class="sub">${pl[i].periode}</span></td><td><b>${actieNaam(a.optie)}</b> op ${a.cat}</td>
+        <td class="r">${dec(a.vraag.index)}&times;</td><td>${a.trends.length ? a.trends.map(t => `${t.titel} <span class="pos">+${t.pct}%</span>`).join(", ") : '<span class="uit">geen trend</span>'}</td>
+        <td class="r"><b>${dec(a.score)}&times;</b></td><td>${zTekst}${verschil ? ' <span class="pil let">anders door trend</span>' : ""}</td></tr>`;
+    }).join("") + `</tbody></table></div>
+    <p class="noot">Dit is het voorstel van de tool zelf. Heb je op het dashboard acties aangepast of verschoven, dan zie je dat daar; deze tabel laat alleen zien wat de trends doen. In beide kolommen geldt dat dezelfde categorie niet binnen ${AP.WACHT} weken terugkomt, daarom kan een trend ook de weken erna verschuiven.</p></section>`;
+
+  document.getElementById("inhoud").innerHTML = h;
+}).catch(e => { document.getElementById("inhoud").innerHTML = "<p>De gegevens konden niet worden geladen.</p>"; console.error(e); });
+</script>
+</body>
+</html>

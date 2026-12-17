@@ -18,6 +18,7 @@
         <a class="actief" href="./">Dashboard</a>
         <a href="productmarges/">Productmarges</a>
         <a href="verkoop/">Verkoop per week</a>
+        <a href="trends/">Trends</a>
       </nav>
       <span class="avatar" aria-hidden="true">RB</span>
     </div>
@@ -30,7 +31,7 @@
       <div class="kop-rij">
         <div>
           <h1><span class="groen">Marketingplanning</span> &amp; onderbouwing</h1>
-          <p class="ondertitel">Welke actie past volgende week, en waarom zoveel korting? Gebaseerd op wat vorige jaren in deze week verkocht is.</p>
+          <p class="ondertitel">Welke actie past volgende week, en waarom zoveel korting? Gebaseerd op wat vorige jaren in deze week verkocht is, en op de trends van nu.</p>
         </div>
         <div class="chips">
           <span class="chip" id="chipPeriode">Periode: &hellip;</span>
@@ -39,7 +40,7 @@
       </div>
     </section>
 
-    <div class="melding">Voorbeeldgegevens, verzonnen (omzet en producten). Marge per stuk = prijs / 1,21 &times; 0,5.</div>
+    <div class="melding">Voorbeeldgegevens, verzonnen (omzet, producten en trends). Marge per stuk = prijs / 1,21 &times; 0,5.</div>
 
     <div id="inhoud"><p>Gegevens laden&hellip;</p></div>
   </main>
@@ -51,91 +52,126 @@
 const { eur } = AP;
 const dec = (n, d = 1) => n.toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
 const actieNaam = o => o.soort === "procent" ? `${o.label} korting` : o.label;
+const vet = t => `<b style="display:inline;text-transform:none;font-size:inherit;opacity:1">${t}</b>`;
 
 AP.laad("").then(d => {
-  const pl = d.planning(5);
-  const eerste = pl[0], laatste = pl[pl.length - 1];
-  document.getElementById("chipPeriode").textContent = `Periode: wk ${eerste.week} – wk ${laatste.week}`;
-  let h = "";
+  function teken() {
+    const pl = d.planning(5);
+    const eerste = pl[0], laatste = pl[pl.length - 1];
+    document.getElementById("chipPeriode").textContent = `Periode: wk ${eerste.week} – wk ${laatste.week}`;
+    let h = "";
 
-  // ---- Komende week, groot ----
-  if (eerste.geen) {
-    h += `<section class="komend"><div><p class="weeklabel">Komende week &middot; wk ${eerste.week}</p><h2>Geen actie haalbaar</h2><p class="datum">${eerste.periode}</p>
-      <p>Bij geen enkele categorie blijft de marge boven &euro; 10 per stuk.</p></div></section>`;
-  } else {
-    const e = eerste, o = e.optie;
-    const jaren = e.vraag.perJaar.map(x => x.jaar).join(" en ");
-    const vj = e.omzetVj;
-    const bullets = [];
-    bullets.push(["Waarom deze categorie",
-      e.vraag.perJaar.length
-        ? `${e.cat} verkocht in week ${e.week} van ${jaren} gemiddeld <b style="display:inline;text-transform:none;font-size:inherit;opacity:1">${dec(e.vraag.index)}&times;</b> zoveel als in een gewone week (vorig jaar ${eur(vj.omzet, 0)} omzet). Het best verkopende merk in die week: ${e.topMerk}. Van alle categorie&euml;n is dit de beste kandidaat die haalbaar blijft op marge.`
-        : `${e.vraag.opmerking}`]);
-    bullets.push([`Waarom ${o.label}`,
-      `${e.trede.tekst} Doel: ongeveer ${e.trede.doel}%.` +
-      (e.teDiep ? ` Dat is hier niet haalbaar: een diepere korting dan ${o.label} brengt de marge bij te veel producten onder &euro; ${AP.GRENS}.` : ` Dat past binnen de marge, dus we kiezen ${o.label}.`) +
-      (e.cat.startsWith("Heren") && o.soort === "bundel" ? " Bij heren wordt vaak meer dan &eacute;&eacute;n stuk gekocht, daarom een bundelactie." : "")]);
-    bullets.push(["Marge-check (zonder verzendkosten)",
-      `Bij ${o.label} blijft de marge bij <b style="display:inline;text-transform:none;font-size:inherit;opacity:1">${e.ok.length} van de ${e.alle.length}</b> producten boven &euro; ${AP.GRENS}. Laagste: ${e.laagste.naam} met ${eur(e.laagste.marge[o.id])} per stuk. De overige producten doen niet mee.`]);
-    h += `<section class="komend">
-      <div>
-        <p class="weeklabel">Komende week &middot; wk ${e.week}</p>
-        <h2><span>${actieNaam(o)}</span><br>op ${e.cat}</h2>
-        <p class="datum">${e.periode} ${e.jaar}</p>
-        <div class="waarom"><h3>Onderbouwing</h3><ul>${bullets.map(b => `<li><b>${b[0]}</b>${b[1]}</li>`).join("")}</ul></div>
-      </div>
-      <div class="cijfers">
-        <div class="vakje"><span class="vakje-label">Aanbieding</span><strong>${o.label}</strong><small>gemiddeld ${o.diepte}% per stuk</small></div>
-        <div class="vakje"><span class="vakje-label">Vraag vorig jaar</span><strong>${dec(e.vraag.index)}&times;</strong><small>t.o.v. een gewone week</small></div>
-        <div class="vakje"><span class="vakje-label">Producten in de actie</span><strong>${e.ok.length} van ${e.alle.length}</strong><small>marge boven &euro; ${AP.GRENS}</small></div>
-        <div class="vakje"><span class="vakje-label">Laagste marge per stuk</span><strong>${eur(e.laagste.marge[o.id])}</strong><small>${e.laagste.naam}</small></div>
-      </div>
-    </section>`;
+    // ---- Komende week, groot ----
+    if (eerste.geen) {
+      h += `<section class="komend"><div><p class="weeklabel">Komende week &middot; wk ${eerste.week}</p><h2>Geen actie haalbaar</h2><p class="datum">${eerste.periode}</p>
+        <p>Bij geen enkele categorie blijft de marge boven &euro; 10 per stuk.</p></div></section>`;
+    } else {
+      const e = eerste, o = e.optie;
+      const jaren = e.vraag.perJaar.map(x => x.jaar).join(" en ");
+      const vj = e.omzetVj;
+      const trendTekst = e.trends.length
+        ? ` Daarbovenop telt de trend ${e.trends.map(t => `&ldquo;${t.titel}&rdquo; (+${t.pct}%)`).join(" en ")} zwaar mee: ${dec(e.vraag.index)}&times; &times; ${dec(e.trendPct / 100 * d.gewicht + 1, 2)} = ${vet(dec(e.score) + "&times;")}.`
+        : "";
+      const bullets = [];
+      bullets.push(["Waarom deze categorie",
+        (e.vraag.perJaar.length
+          ? `${e.cat} verkocht in week ${e.week} van ${jaren} gemiddeld ${vet(dec(e.vraag.index) + "&times;")} zoveel als in een gewone week (vorig jaar ${eur(vj.omzet, 0)} omzet). Het sterkste merk in deze categorie in die week: ${e.topMerk}.`
+          : e.vraag.opmerking) + trendTekst +
+        (e.aangepast
+          ? ` Deze categorie is door jou gekozen. Het voorstel van de tool was ${e.voorstel.geen ? "geen actie" : e.voorstel.cat + " (" + actieNaam(e.voorstel.optie) + ")"}.`
+          : ` Van alle categorie&euml;n die niet de afgelopen ${AP.WACHT} weken aan de beurt waren, is dit de beste kandidaat die haalbaar blijft op marge.`)]);
+      bullets.push([`Waarom ${o.label}`,
+        e.eigenKorting
+          ? `Deze korting heb je zelf gekozen. De marge blijft er bij ${e.ok.length} van de ${e.alle.length} producten boven &euro; ${AP.GRENS}.`
+          : `${e.trede.tekst} Doel: ongeveer ${e.trede.doel}%.` +
+            (e.teDiep ? ` Dat is hier niet haalbaar: een diepere korting dan ${o.label} brengt de marge bij te veel producten onder &euro; ${AP.GRENS}.` : ` Dat past binnen de marge, dus we kiezen ${o.label}.`) +
+            (e.cat.startsWith("Heren") && o.soort === "bundel" ? " Bij heren wordt vaak meer dan &eacute;&eacute;n stuk gekocht, daarom een bundelactie." : "")]);
+      bullets.push(["Marge-check (zonder verzendkosten)",
+        `Bij ${o.label} blijft de marge bij ${vet(e.ok.length + " van de " + e.alle.length)} producten boven &euro; ${AP.GRENS}. Laagste: ${e.laagste.naam} met ${eur(e.laagste.marge[o.id])} per stuk. De overige producten doen niet mee.`]);
+      h += `<section class="komend">
+        <div>
+          <p class="weeklabel">Komende week &middot; wk ${e.week}</p>
+          <h2><span>${actieNaam(o)}</span><br>op ${e.cat}</h2>
+          <p class="datum">${e.periode} ${e.jaar}</p>
+          <div class="waarom"><h3>Onderbouwing</h3><ul>${bullets.map(b => `<li><b>${b[0]}</b>${b[1]}</li>`).join("")}</ul></div>
+        </div>
+        <div class="cijfers">
+          <div class="vakje"><span class="vakje-label">Aanbieding</span><strong>${o.label}</strong><small>gemiddeld ${o.diepte}% per stuk</small></div>
+          <div class="vakje"><span class="vakje-label">Vraag vorig jaar</span><strong>${dec(e.vraag.index)}&times;</strong><small>${e.trendPct ? `met trend +${e.trendPct}%: ${dec(e.score)}&times;` : "t.o.v. een gewone week"}</small></div>
+          <div class="vakje"><span class="vakje-label">Producten in de actie</span><strong>${e.ok.length} van ${e.alle.length}</strong><small>marge boven &euro; ${AP.GRENS}</small></div>
+          <div class="vakje"><span class="vakje-label">Laagste marge per stuk</span><strong>${eur(e.laagste.marge[o.id])}</strong><small>${e.laagste.naam}</small></div>
+        </div>
+      </section>`;
 
-    // ---- Producten in deze actie ----
-    h += `<section class="kaart prodtabel"><div class="kaart-kop"><h2>Producten in deze actie</h2><span class="toelichting">${e.cat} &middot; ${actieNaam(o)}</span></div>
-      <div class="scroll"><table><thead><tr><th>Product</th><th>Merk</th><th class="r">Prijs normaal</th><th class="r">Per stuk in actie*</th><th class="r">Marge normaal</th><th class="r">Marge in actie</th><th>Doet mee?</th></tr></thead><tbody>` +
-      e.alle.slice().sort((a, b) => b.marge[o.id] - a.marge[o.id]).map(p => {
-        const mee = p.marge[o.id] > AP.GRENS;
-        return `<tr><td><b>${p.naam}</b><span class="sub">${p.nr}</span></td><td>${p.merk}</td><td class="r">${eur(p.bruto)}</td><td class="r">${eur(p.bruto * o.factor)}</td>
-          <td class="r">${eur(p.basis)}</td><td class="r ${mee ? "goed" : "slecht"}">${eur(p.marge[o.id])}</td>
-          <td>${mee ? '<span class="pil ok">ja</span>' : '<span class="pil let">nee, marge te laag</span>'}</td></tr>`;
+      // ---- Producten in deze actie ----
+      h += `<section class="kaart prodtabel"><div class="kaart-kop"><h2>Producten in deze actie</h2><span class="toelichting">${e.cat} &middot; ${actieNaam(o)}</span></div>
+        <div class="scroll"><table><thead><tr><th>Product</th><th>Merk</th><th class="r">Prijs normaal</th><th class="r">Per stuk in actie*</th><th class="r">Marge normaal</th><th class="r">Marge in actie</th><th>Doet mee?</th></tr></thead><tbody>` +
+        e.alle.slice().sort((a, b) => b.marge[o.id] - a.marge[o.id]).map(p => {
+          const mee = p.marge[o.id] > AP.GRENS;
+          return `<tr><td><b>${p.naam}</b><span class="sub">${p.nr}</span></td><td>${p.merk}</td><td class="r">${eur(p.bruto)}</td><td class="r">${eur(p.bruto * o.factor)}</td>
+            <td class="r">${eur(p.basis)}</td><td class="r ${mee ? "goed" : "slecht"}">${eur(p.marge[o.id])}</td>
+            <td>${mee ? '<span class="pil ok">ja</span>' : '<span class="pil let">nee, marge te laag</span>'}</td></tr>`;
+        }).join("") + `</tbody></table></div>
+        <p class="noot">* Bij een bundelactie is dit het gemiddelde per stuk. Marge = prijs / 1,21 &times; 0,5 (zonder verzendkosten); bij een actie wordt de prijs aangepast.</p></section>`;
+    }
+
+    // ---- Planning komende weken (aan te passen) ----
+    const aangepast = pl.some(p => p.aangepast);
+    h += `<section class="kaart"><div class="kaart-kop"><h2>Planning komende weken</h2>
+      <span class="toelichting">${aangepast ? '<button class="knop" data-herstel="1">Herstel voorstel van de tool</button>' : "Voorstel van de tool &middot; je kunt het hieronder aanpassen"}</span></div>
+      <div class="scroll"><table class="planning"><thead><tr><th>Verplaats</th><th>Week</th><th>Actie</th><th>Categorie</th><th class="r">Vraag vorig jaar</th><th class="r">Producten mee</th><th class="r">Laagste marge</th><th>Waarom zoveel?</th><th>Status</th></tr></thead><tbody>` +
+      pl.map((p, i) => {
+        const knoppen = `<span class="wissel"><button data-wissel="${i},${i - 1}" ${i === 0 ? "disabled" : ""} title="Zet deze actie een week eerder (wisselt met de week erboven)" aria-label="Een week eerder">&uarr;</button><button data-wissel="${i},${i + 1}" ${i === pl.length - 1 ? "disabled" : ""} title="Zet deze actie een week later (wisselt met de week eronder)" aria-label="Een week later">&darr;</button></span>`;
+        const weekCel = `<td><b>wk ${p.week}</b><span class="sub">${p.periode}</span></td>`;
+        const catKeuze = d.categorieKeuzes(i);
+        const catSel = `<select class="mini" data-cat="${i}" aria-label="Categorie week ${p.week}">` +
+          (p.geen ? `<option value="" selected>Kies een categorie</option>` : "") +
+          catKeuze.map(k => `<option value="${k.cat}" ${k.gekozen ? "selected" : ""} ${k.toegestaan || k.gekozen ? "" : "disabled"}>${k.cat}${k.toegestaan || k.gekozen ? "" : " (" + k.reden + ")"}</option>`).join("") + `</select>`;
+        if (p.geen) return `<tr><td>${knoppen}</td>${weekCel}<td colspan="2">${catSel}</td><td colspan="5">Geen actie haalbaar met marge boven &euro; ${AP.GRENS}.</td></tr>`;
+
+        const autoOptie = d.bouwActie(p.week, p.cat, null).optie;
+        const kortSel = `<select class="mini" data-korting="${i}" aria-label="Korting week ${p.week}"><option value="" ${p.eigenKorting ? "" : "selected"}>Automatisch: ${actieNaam(autoOptie)}</option>` +
+          d.kortingKeuzes(p.cat).map(o => `<option value="${o.id}" ${p.eigenKorting && p.optie.id === o.id ? "selected" : ""}>${actieNaam(o)}</option>`).join("") + `</select>`;
+        let why = `Vraag ${dec(p.vraag.index)}&times;` + (p.trendPct ? ` &times; trend +${p.trendPct}% = ${dec(p.score)}&times;` : "");
+        why += p.eigenKorting ? ` &middot; korting zelf gekozen` : ` &rarr; doel ${p.trede.doel}%` + (p.teDiep ? `, marge beperkt het tot ${p.optie.label}` : "");
+        const regel = (p.regelOvergeslagen || []).map(x => `${x.cat} (wk ${x.week})`);
+        const sub = !p.aangepast && regel.length ? `<span class="sub">Overgeslagen, binnen ${AP.WACHT} weken al aan de beurt: ${regel.join(", ")}</span>` : "";
+        return `<tr><td>${knoppen}</td>${weekCel}<td>${kortSel}</td><td>${catSel}<span class="sub">sterkste merk: ${p.topMerk}</span></td>
+          <td class="r">${dec(p.vraag.index)}&times;${p.trendPct ? `<span class="sub">trend +${p.trendPct}%</span>` : ""}</td><td class="r">${p.ok.length} van ${p.alle.length}</td><td class="r">${eur(p.laagste.marge[p.optie.id])}</td><td>${why}${sub}</td>
+          <td><span class="pil ${i === 0 ? "ing" : ""}">${i === 0 ? "volgende week" : "voorstel"}</span>${p.aangepast ? ' <span class="pil let">aangepast</span>' : ""}</td></tr>`;
       }).join("") + `</tbody></table></div>
-      <p class="noot">* Bij een bundelactie is dit het gemiddelde per stuk. Marge = prijs / 1,21 &times; 0,5 (zonder verzendkosten); bij een actie wordt de prijs aangepast.</p></section>`;
+      <p class="noot">Dezelfde categorie komt niet binnen ${AP.WACHT} weken terug: zo'n categorie staat in het keuzemenu grijs. Wil je een categorie op een andere week, gebruik dan de pijltjes: dan wisselen twee weken van plek en rekent de tool de korting voor de nieuwe week opnieuw uit, tenzij je de korting zelf hebt gekozen. Jouw aanpassingen worden alleen in deze browser bewaard. Week 53 komt in de omzetgegevens niet voor; daar is het gemiddelde van week 52 en week 1 gebruikt.</p></section>`;
+
+    // ---- Zo kiest de tool ----
+    h += `<section class="kaart"><div class="kaart-kop"><h2>Zo kiest de tool</h2><span class="toelichting">In gewone taal</span></div>
+      <div class="rij2" style="grid-template-columns:1fr 1fr">
+        <div><p style="margin-top:0"><b>1. Welke categorie?</b> De tool kijkt per week naar de omzet van vorige jaren en vergelijkt die met een gewone week. Een vraagindex van 2,0&times; betekent: twee keer zo veel omzet als normaal. Een trend telt daar zwaar bij mee: score = vraag vorig jaar &times; (1 + trend%). Zie het tabblad <a href="trends/">Trends</a>. De hoogste score komt het eerst aan de beurt.</p>
+        <p><b>2. Niet te vaak dezelfde.</b> Een categorie die de afgelopen ${AP.WACHT} weken al een actie had, slaat de tool over.</p>
+        <p><b>3. Hoeveel korting?</b> Hoe sterker de score, hoe lichter de korting. Is de vraag al hoog, dan hoef je weinig weg te geven.</p>
+        <p><b>4. Blijft de marge boven &euro; ${AP.GRENS}?</b> Per product rekent de tool de marge na korting uit (zonder verzendkosten). Houden te weinig producten dat vol, dan kiest hij een lichtere aanbieding, of een andere categorie.</p></div>
+        <div><table><thead><tr><th>Score (vraag &times; trend)</th><th class="r">Doelkorting</th></tr></thead><tbody>` +
+        AP.TREDEN.map(t => `<tr><td>vanaf ${dec(t.min)}&times;</td><td class="r"><b>${t.doel}%</b></td></tr>`).join("") +
+        `</tbody></table><p class="noot">Aanbiedingen die meetellen: 5, 10, 15, 20, 25 en 30%, 2e halve prijs, 3+1 gratis, 4+1 gratis en 2e product met 10% korting. Bij heren (boxers, slips) gaat een bundelactie voor bij gelijke korting.</p></div>
+      </div></section>`;
+
+    document.getElementById("inhoud").innerHTML = h;
   }
 
-  // ---- Planning komende weken ----
-  h += `<section class="kaart"><div class="kaart-kop"><h2>Planning komende weken</h2><span class="toelichting">Per week de actie met de beste onderbouwing en een marge boven &euro; ${AP.GRENS}</span></div>
-    <div class="scroll"><table><thead><tr><th>Week</th><th>Actie</th><th>Categorie</th><th class="r">Vraag vorig jaar</th><th class="r">Producten mee</th><th class="r">Laagste marge</th><th>Waarom zoveel?</th><th>Status</th></tr></thead><tbody>` +
-    pl.map((p, i) => {
-      if (p.geen) return `<tr><td><b>wk ${p.week}</b><span class="sub">${p.periode}</span></td><td colspan="6">Geen actie haalbaar met marge boven &euro; ${AP.GRENS}.</td><td></td></tr>`;
-      const why = `Vraag ${dec(p.vraag.index)}&times; &rarr; doel ${p.trede.doel}%` + (p.teDiep ? `, marge beperkt het tot ${p.optie.label}` : "");
-      return `<tr><td><b>wk ${p.week}</b><span class="sub">${p.periode}</span></td><td><b>${actieNaam(p.optie)}</b></td><td>${p.cat}<span class="sub">top: ${p.topMerk}</span></td>
-        <td class="r">${dec(p.vraag.index)}&times;</td><td class="r">${p.ok.length} van ${p.alle.length}</td><td class="r">${eur(p.laagste.marge[p.optie.id])}</td><td>${why}</td>
-        <td><span class="pil ${i === 0 ? "ing" : ""}">${i === 0 ? "volgende week" : "voorstel"}</span></td></tr>`;
-    }).join("") + `</tbody></table></div>
-    <p class="noot">Week 53 komt in de omzetgegevens niet voor; daar is het gemiddelde van week 52 en week 1 gebruikt.</p></section>`;
-
-  // ---- Zo kiest de tool ----
-  h += `<section class="kaart"><div class="kaart-kop"><h2>Zo kiest de tool</h2><span class="toelichting">In gewone taal</span></div>
-    <div class="rij2" style="grid-template-columns:1fr 1fr">
-      <div><p style="margin-top:0"><b>1. Welke categorie?</b> De tool kijkt per week naar de omzet van vorige jaren en vergelijkt die met een gewone week. Een vraagindex van 2,0&times; betekent: twee keer zo veel omzet als normaal. De sterkste categorie komt het eerst aan de beurt.</p>
-      <p><b>2. Hoeveel korting?</b> Hoe sterker de vraag, hoe lichter de korting. Is de vraag al hoog, dan hoef je weinig weg te geven.</p>
-      <p><b>3. Blijft de marge boven &euro; ${AP.GRENS}?</b> Per product rekent de tool de marge na korting uit (zonder verzendkosten). Houden te weinig producten dat vol, dan kiest hij een lichtere aanbieding, of een andere categorie.</p></div>
-      <div><table><thead><tr><th>Vraagindex</th><th class="r">Doelkorting</th></tr></thead><tbody>` +
-      AP.TREDEN.map(t => `<tr><td>vanaf ${dec(t.min)}&times;</td><td class="r"><b>${t.doel}%</b></td></tr>`).join("") +
-      `</tbody></table><p class="noot">Aanbiedingen die meetellen: 5, 10, 15, 20, 25 en 30%, 2e halve prijs, 3+1 gratis, 4+1 gratis en 2e product met 10% korting. Bij heren (boxers, slips) gaat een bundelactie voor bij gelijke korting.</p></div>
-    </div></section>`;
-
-  // ---- Extra signalen uit de briefing ----
-  h += `<section class="kaart"><div class="kaart-kop"><h2>Extra signalen</h2><span class="toelichting">Uit de briefing, verzonnen &middot; nog niet gekoppeld aan de gegevens</span></div>
-    <div class="rij3">
-      <div><p class="sub">AI-trend &middot; zoekgedrag &middot; 4 weken</p><h3 style="margin:6px 0">Kerstpyjama's <span class="pos">+38%</span></h3><p class="noot" style="margin:0">Zoekvolume op pyjama's en huispakken als cadeau ligt ruim boven vorig jaar, vooral bij dames 35&ndash;55.</p></div>
-      <div><p class="sub">Qlik &middot; verkoophistorie &middot; jan 2026</p><h3 style="margin:6px 0">Thermo-ondergoed <span class="pos">+62%</span></h3><p class="noot" style="margin:0">In januari verkocht thermo en hemden vorig jaar 62% meer dan in december. Kopers nemen gemiddeld 2,7 stuks.</p></div>
-      <div><p class="sub">Qlik &middot; orderanalyse &middot; 12 maanden</p><h3 style="margin:6px 0">Multi-buy boxers <span class="pos">41%</span></h3><p class="noot" style="margin:0">41% van de orders met boxers bevat 2 of meer stuks. Bundelacties drukken de marge per stuk, maar delen de verzendkosten.</p></div>
-    </div></section>`;
-
-  document.getElementById("inhoud").innerHTML = h;
+  // Klikken en kiezen in de planning
+  const inhoud = document.getElementById("inhoud");
+  inhoud.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.wissel) { const [i, j] = b.dataset.wissel.split(",").map(Number); d.verwissel(i, j); teken(); }
+    if (b.dataset.herstel) { d.herstel(); teken(); }
+  });
+  inhoud.addEventListener("change", ev => {
+    const s = ev.target;
+    if (s.dataset.cat !== undefined) d.kiesCategorie(+s.dataset.cat, s.value);
+    if (s.dataset.korting !== undefined) d.kiesKorting(+s.dataset.korting, s.value);
+    teken();
+  });
+  teken();
 }).catch(err => { document.getElementById("inhoud").innerHTML = "<p>De gegevens konden niet worden geladen.</p>"; console.error(err); });
 </script>
 </body>

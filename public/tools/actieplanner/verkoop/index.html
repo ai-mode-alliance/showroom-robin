@@ -18,6 +18,7 @@
         <a href="../">Dashboard</a>
         <a href="../productmarges/">Productmarges</a>
         <a class="actief" href="./">Verkoop per week</a>
+        <a href="../trends/">Trends</a>
       </nav>
       <span class="avatar" aria-hidden="true">RB</span>
     </div>
@@ -40,7 +41,7 @@
         <select id="jaar"></select>
       </div>
       <div class="scroll"><table class="heat" id="heat"></table></div>
-      <p class="noot">De omlijnde weken zijn de weken in de planning op het dashboard. Een grijs vak betekent dat die week in de gegevens niet voorkomt (jaar nog bezig, of geen week 53). Bij &ldquo;Beide jaren&rdquo; is het gemiddelde van de jaren genomen.</p>
+      <p class="noot">De omlijnde weken zijn de weken in de planning op het dashboard. De maandbalk volgt de kalender van 2026 (een week hoort bij de maand waarin de donderdag valt). Een grijs vak betekent dat die week in de gegevens niet voorkomt (jaar nog bezig, of geen week 53). Bij &ldquo;Beide jaren&rdquo; is het gemiddelde van de jaren genomen.</p>
     </section>
 
     <section class="kaart">
@@ -58,13 +59,24 @@ AP.laad("../").then(d => {
   const planning = d.planning(5);
   const planWeken = new Set(planning.map(p => p.week));
   let veld = "cat", jaar = "";
+  const MAANDEN_JAAR = 2026;   // maanden volgens de kalender van 2026
   const sel = document.getElementById("jaar");
   sel.innerHTML = `<option value="">Beide jaren (gemiddeld)</option>` + d.jaren.map(j => `<option>${j}</option>`).join("");
 
   function heat() {
     const namen = d.namen(veld).sort((a, b) => a.localeCompare(b, "nl"));
     const weken = Array.from({ length: 53 }, (_, i) => i + 1);
-    let h = `<thead><tr><th>${veld === "cat" ? "Categorie" : "Merk"}</th>` + weken.map(w => `<th class="${planWeken.has(w) ? "nu" : ""}">${w}</th>`).join("") + `<th style="text-align:left;padding-left:12px;white-space:nowrap">Beste weken</th></tr></thead><tbody>`;
+    // Maandbalk: de donderdag van elke week bepaalt bij welke maand de week hoort
+    const MAANDEN = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+    const maandVan = weken.map(w => AP.maandVanWeek(w, MAANDEN_JAAR));
+    let maandRij = `<tr><th></th>`;
+    for (let i = 0; i < weken.length;) {
+      let j = i; while (j < weken.length && maandVan[j] === maandVan[i]) j++;
+      maandRij += `<th class="maand ${i === 0 ? "eerste" : ""}" colspan="${j - i}">${j - i >= 2 ? MAANDEN[maandVan[i]] : ""}</th>`;
+      i = j;
+    }
+    maandRij += `<th></th></tr>`;
+    let h = `<thead>${maandRij}<tr><th>${veld === "cat" ? "Categorie" : "Merk"}</th>` + weken.map(w => `<th class="${planWeken.has(w) ? "nu" : ""}">${w}</th>`).join("") + `<th style="text-align:left;padding-left:12px;white-space:nowrap">Beste weken</th></tr></thead><tbody>`;
     namen.forEach(n => {
       const v = weken.map(w => d.vraag(veld, n, w, jaar ? +jaar : undefined));
       const max = Math.max(...v.filter(Boolean).map(x => x.index));
@@ -87,9 +99,12 @@ AP.laad("../").then(d => {
   // Top 3 per komende week
   const top3 = (v, w) => d.namen(v).map(n => ({ n, x: d.vraagOfBuur(v, n, w) })).filter(o => o.x).sort((a, b) => b.x.index - a.x.index).slice(0, 3)
     .map(o => `${o.n} <span class="sub" style="display:inline">${dec(o.x.index)}&times;</span>`).join("<br>");
-  document.getElementById("top").innerHTML = `<thead><tr><th>Week</th><th>Beste categorie&euml;n</th><th>Beste merken</th><th>Gekozen voor de planning</th></tr></thead><tbody>` +
+  // Sterkste merken binnen de gekozen categorie: dezelfde berekening als het "sterkste merk" op het dashboard
+  const merkenCat = p => d.merkenInCat(p.cat, p.week).slice(0, 3).map(o => `${o.merk} <span class="sub" style="display:inline">${dec(o.index)}&times;</span>`).join("<br>");
+  document.getElementById("top").innerHTML = `<thead><tr><th>Week</th><th>Beste categorie&euml;n<span class="sub">vraag vorige jaren, zonder trend</span></th><th>Beste merken, alle categorie&euml;n<span class="sub">vraag vorige jaren</span></th><th>Gekozen voor de planning<span class="sub">ook je eigen aanpassingen</span></th><th>Sterkste merken in die categorie<span class="sub">het eerste merk staat op het dashboard</span></th></tr></thead><tbody>` +
     planning.map(p => `<tr><td><b>wk ${p.week}</b><span class="sub">${p.periode}</span></td><td>${top3("cat", p.week)}</td><td>${top3("merk", p.week)}</td>
-      <td>${p.geen ? "Geen actie haalbaar" : `<b>${p.optie.soort === "procent" ? p.optie.label + " korting" : p.optie.label}</b> op ${p.cat}`}</td></tr>`).join("") + "</tbody>";
+      <td>${p.geen ? "Geen actie haalbaar" : `<b>${p.optie.soort === "procent" ? p.optie.label + " korting" : p.optie.label}</b> op ${p.cat}${p.trendPct ? `<span class="sub">trend +${p.trendPct}% telde mee</span>` : ""}`}</td>
+      <td>${p.geen ? "" : merkenCat(p)}</td></tr>`).join("") + "</tbody>";
 }).catch(e => { document.getElementById("heat").innerHTML = "<tr><td>De gegevens konden niet worden geladen.</td></tr>"; console.error(e); });
 </script>
 </body>

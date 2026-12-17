@@ -81,3 +81,22 @@ th.sorteer:hover { color:var(--donker); }
   .komend { padding:26px; } .komend h2 { font-size:34px; }
   .komend .cijfers { padding-right:30px; }
 }
+
+/* Planning aanpassen */
+.planning td { vertical-align:top; }
+.wissel { display:inline-flex; gap:4px; }
+.wissel button { font:inherit; font-size:15px; width:30px; height:30px; border:1px solid var(--lijn); background:#fff; border-radius:8px; cursor:pointer; color:var(--donker); }
+.wissel button:hover:not(:disabled) { background:var(--groen-licht); }
+.wissel button:disabled { opacity:.3; cursor:default; }
+select.mini { font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--lijn); border-radius:10px; background:#fff; color:var(--tekst); max-width:200px; }
+.knop { font:inherit; font-size:14px; padding:7px 14px; border:1px solid var(--lijn); border-radius:999px; background:#fff; cursor:pointer; color:var(--donker); }
+.knop:hover { background:var(--groen-licht); }
+
+/* Maandbalk boven de weken */
+.heat th.maand { text-align:left; font-weight:600; color:var(--donker); font-size:13px; padding:4px 6px; border-left:2px solid var(--lijn); white-space:nowrap; }
+.heat th.maand.eerste { border-left:0; }
+
+/* Trends */
+.trendkaart h3 { margin:6px 0; }
+.trendkaart .pil { display:inline-block; margin-top:10px; }
+.planning td:nth-child(2) { white-space:nowrap; }

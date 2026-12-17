@@ -1,0 +1,486 @@
+{
+  "melding": "Voorbeeldgegevens, verzonnen",
+  "bron": "Zo ziet een productexport uit Shopware eruit (verzonnen)",
+  "producten": [
+    {
+      "productNumber": "OG-10001",
+      "name": "Sloggi Men GO Shorts 2-pack",
+      "manufacturer": {
+        "name": "Sloggi"
+      },
+      "category": "Herenboxershorts",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 29.95
+        }
+      ],
+      "stock": 412,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10002",
+      "name": "Sloggi Men GO Midi 2-pack",
+      "manufacturer": {
+        "name": "Sloggi"
+      },
+      "category": "Herenslips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 27.95
+        }
+      ],
+      "stock": 268,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10003",
+      "name": "Sloggi Zero Feel Hipster",
+      "manufacturer": {
+        "name": "Sloggi"
+      },
+      "category": "Dames slips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 14.95
+        }
+      ],
+      "stock": 530,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10004",
+      "name": "Sloggi Zero Feel Bralette",
+      "manufacturer": {
+        "name": "Sloggi"
+      },
+      "category": "BH's",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 29.95
+        }
+      ],
+      "stock": 97,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10005",
+      "name": "Schiesser 95/5 Boxershort 3-pack",
+      "manufacturer": {
+        "name": "Schiesser"
+      },
+      "category": "Herenboxershorts",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 44.95
+        }
+      ],
+      "stock": 184,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10006",
+      "name": "Schiesser Original Classics Slip 3-pack",
+      "manufacturer": {
+        "name": "Schiesser"
+      },
+      "category": "Herenslips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 39.95
+        }
+      ],
+      "stock": 156,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10007",
+      "name": "Schiesser Heren Pyjama Lang Gestreept",
+      "manufacturer": {
+        "name": "Schiesser"
+      },
+      "category": "Pyjama's",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 69.95
+        }
+      ],
+      "stock": 63,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10008",
+      "name": "Mey Casual Cotton Shorts",
+      "manufacturer": {
+        "name": "Mey"
+      },
+      "category": "Herenboxershorts",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 32.95
+        }
+      ],
+      "stock": 339,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10009",
+      "name": "Mey Organic Taillenslip",
+      "manufacturer": {
+        "name": "Mey"
+      },
+      "category": "Dames slips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 19.95
+        }
+      ],
+      "stock": 421,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10010",
+      "name": "Mey Amazing Voorgevormde BH",
+      "manufacturer": {
+        "name": "Mey"
+      },
+      "category": "BH's",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 49.95
+        }
+      ],
+      "stock": 112,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10011",
+      "name": "Triumph Body Make-up Soft Touch BH",
+      "manufacturer": {
+        "name": "Triumph"
+      },
+      "category": "BH's",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 44.95
+        }
+      ],
+      "stock": 148,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10012",
+      "name": "Triumph Amourette Spotlight Beugel BH",
+      "manufacturer": {
+        "name": "Triumph"
+      },
+      "category": "BH's",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 54.95
+        }
+      ],
+      "stock": 76,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10013",
+      "name": "Triumph Amourette Maxi Slip",
+      "manufacturer": {
+        "name": "Triumph"
+      },
+      "category": "Dames slips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 24.95
+        }
+      ],
+      "stock": 295,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10014",
+      "name": "Triumph Sleep Nachthemd Katoen",
+      "manufacturer": {
+        "name": "Triumph"
+      },
+      "category": "Nachtmode",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 59.95
+        }
+      ],
+      "stock": 58,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10015",
+      "name": "Calvin Klein Trunk 3-pack Classic",
+      "manufacturer": {
+        "name": "Calvin Klein"
+      },
+      "category": "Herenboxershorts",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 49.95
+        }
+      ],
+      "stock": 207,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10016",
+      "name": "Calvin Klein Slip Cotton Stretch 3-pack",
+      "manufacturer": {
+        "name": "Calvin Klein"
+      },
+      "category": "Herenslips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 44.95
+        }
+      ],
+      "stock": 189,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10017",
+      "name": "Calvin Klein Bikini Slip Modern Cotton",
+      "manufacturer": {
+        "name": "Calvin Klein"
+      },
+      "category": "Dames slips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 17.95
+        }
+      ],
+      "stock": 366,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10018",
+      "name": "Björn Borg Core Shorts 3-pack",
+      "manufacturer": {
+        "name": "Björn Borg"
+      },
+      "category": "Herenboxershorts",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 39.95
+        }
+      ],
+      "stock": 244,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10019",
+      "name": "Björn Borg Essential Slip 5-pack",
+      "manufacturer": {
+        "name": "Björn Borg"
+      },
+      "category": "Herenslips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 42.95
+        }
+      ],
+      "stock": 131,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10020",
+      "name": "Ten Cate Men Basic Shorts 2-pack",
+      "manufacturer": {
+        "name": "Ten Cate"
+      },
+      "category": "Herenboxershorts",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 24.95
+        }
+      ],
+      "stock": 520,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10021",
+      "name": "Ten Cate Men Slip 3-pack Zwart",
+      "manufacturer": {
+        "name": "Ten Cate"
+      },
+      "category": "Herenslips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 22.95
+        }
+      ],
+      "stock": 478,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10022",
+      "name": "Ten Cate Women Secrets Taillenslip",
+      "manufacturer": {
+        "name": "Ten Cate"
+      },
+      "category": "Dames slips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 12.95
+        }
+      ],
+      "stock": 612,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10023",
+      "name": "Pastunette Dames Pyjama Print Katoen",
+      "manufacturer": {
+        "name": "Pastunette"
+      },
+      "category": "Pyjama's",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 49.95
+        }
+      ],
+      "stock": 142,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10024",
+      "name": "Pastunette Dames Nachthemd Bloemen",
+      "manufacturer": {
+        "name": "Pastunette"
+      },
+      "category": "Nachtmode",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 39.95
+        }
+      ],
+      "stock": 118,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10025",
+      "name": "Pastunette Dames Kamerjas Fleece",
+      "manufacturer": {
+        "name": "Pastunette"
+      },
+      "category": "Nachtmode",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 59.95
+        }
+      ],
+      "stock": 54,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10026",
+      "name": "Marie Jo Avero Voorgevormde Beugel BH",
+      "manufacturer": {
+        "name": "Marie Jo"
+      },
+      "category": "BH's",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 79.95
+        }
+      ],
+      "stock": 41,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10027",
+      "name": "Marie Jo Avero Rioslip",
+      "manufacturer": {
+        "name": "Marie Jo"
+      },
+      "category": "Dames slips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 39.95
+        }
+      ],
+      "stock": 88,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10028",
+      "name": "PrimaDonna Twist I Do Beugel BH",
+      "manufacturer": {
+        "name": "PrimaDonna"
+      },
+      "category": "BH's",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 89.95
+        }
+      ],
+      "stock": 33,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10029",
+      "name": "PrimaDonna Twist I Do Hotpants",
+      "manufacturer": {
+        "name": "PrimaDonna"
+      },
+      "category": "Dames slips",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 49.95
+        }
+      ],
+      "stock": 67,
+      "active": true
+    },
+    {
+      "productNumber": "OG-10030",
+      "name": "PrimaDonna Twist Kimono Satijn",
+      "manufacturer": {
+        "name": "PrimaDonna"
+      },
+      "category": "Nachtmode",
+      "price": [
+        {
+          "currency": "EUR",
+          "gross": 99.95
+        }
+      ],
+      "stock": 22,
+      "active": true
+    }
+  ]
+}
